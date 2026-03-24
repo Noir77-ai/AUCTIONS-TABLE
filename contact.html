@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Support - AuctionsTable</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3437/3437288.png">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" as="style">
+    <link rel="preload" href="js/script.js" as="script">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Skip to Content for Accessibility -->
+    <a href="#mainContent" class="visually-hidden-focusable">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-minimal" id="mainNav" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="AuctionsTable Home">AuctionsTable</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="category.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="completed.html">Archive</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item me-3"><a class="nav-link active" href="contact.html" aria-current="page">Contact</a></li>
+                    <li class="nav-item d-none d-lg-block me-3 position-relative">
+                        <div class="search-wrapper">
+                            <label for="globalSearch" class="visually-hidden">Search treasures</label>
+                            <input type="text" id="globalSearch" placeholder="Search treasures..." class="search-input">
+                            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-lg-2" id="navbarUserContainer">
+                        <a class="btn btn-gold btn-sm px-4" href="login.html">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-10 bg-dark border-bottom border-secondary" role="banner">
+        <div class="container text-center">
+            <span class="subtitle text-accent mb-2 d-block" data-aos="fade-up">Support Services</span>
+            <h1 data-aos="fade-up" data-aos-delay="200">Contact Us</h1>
+        </div>
+    </header>
+
+    <!-- Contact Content -->
+    <main class="py-16 mt-5" id="mainContent">
+        <div class="container">
+            <div class="row g-10">
+                <aside class="col-lg-5" data-aos="fade-right">
+                    <section class="section-label text-start mb-8">
+                        <span class="subtitle">Direct Support</span>
+                        <h2 class="display-5 font-serif">Get in Touch</h2>
+                        <p class="editorial-text mt-4">Our dedicated team of collection experts is available for private consultations, valuations, and auction support.</p>
+                    </section>
+
+                    <div class="d-flex flex-column gap-3">
+                        <div class="contact-info-card">
+                            <div class="contact-icon-wrapper" aria-hidden="true">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h3 class="h6 uppercase letter-spacing-2 mb-1">Gallery Location</h3>
+                                <address class="text-muted small mb-0">DHA Phase 6, Karachi, Pakistan</address>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <div class="contact-icon-wrapper" aria-hidden="true">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h3 class="h6 uppercase letter-spacing-2 mb-1">Direct Line</h3>
+                                <p class="text-muted small mb-0"><a href="tel:+923001234567" class="text-muted text-decoration-none">+92 (300) 123-4567</a></p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-card">
+                            <div class="contact-icon-wrapper" aria-hidden="true">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 class="h6 uppercase letter-spacing-2 mb-1">Email Inquiries</h3>
+                                <p class="text-muted small mb-0"><a href="mailto:support@fzauctions.pk" class="text-muted text-decoration-none">support@fzauctions.pk</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <section class="col-lg-7" data-aos="fade-left" aria-labelledby="contactFormHeading">
+                    <h2 id="contactFormHeading" class="visually-hidden">Send an Inquiry</h2>
+                    <div class="bidding-card p-8">
+                        <form class="contact-form" aria-label="Contact Form">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="fullName" class="filter-label mb-2">Full Name</label>
+                                        <input type="text" id="fullName" class="form-control" placeholder="Your name" required aria-required="true">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="emailAddr" class="filter-label mb-2">Email Address</label>
+                                        <input type="email" id="emailAddr" class="form-control" placeholder="your@email.com" required aria-required="true">
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="inquiryType" class="filter-label mb-2">Nature of Inquiry</label>
+                                        <select id="inquiryType" class="form-control" required aria-required="true">
+                                            <option value="">Select an option</option>
+                                            <option>Valuation Request</option>
+                                            <option>Private Collections</option>
+                                            <option>Technical Support</option>
+                                            <option>Consignment Inquiry</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group">
+                                        <label for="message" class="filter-label mb-2">Message</label>
+                                        <textarea id="message" class="form-control" rows="6" placeholder="How can we assist you today?" required aria-required="true"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12 pt-2">
+                                    <button type="submit" class="btn btn-gold w-100 py-3 uppercase letter-spacing-2">Submit Inquiry</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Map Section -->
+    <section class="py-0" aria-label="Our Location Map">
+        <div class="container-fluid p-0">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d231665.485123456!2d67.0011!3d24.8607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e0660293eb7%3A0xad6a6e70b779a5e8!2sKarachi%2C%20Pakistan!5e0!3m2!1sen!2s!4v1633023222534!5m2!1sen!2s" 
+                width="100%" 
+                height="400" 
+                title="AuctionsTable Gallery Location"
+                style="border:0; filter: grayscale(1) invert(1) contrast(1.2);" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="row g-10 text-center text-md-start">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a class="navbar-brand mb-4 d-block" href="index.html" style="color: var(--color-accent) !important;" aria-label="AuctionsTable Home">AuctionsTable</a>
+                    <p class="text-muted small">Pakistan's premier destination for rare classic items. Curating only the most exceptional items for discerning collectors.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>Explore</h5>
+                    <nav aria-label="Footer Explore Navigation">
+                        <a href="index.html" class="footer-link">Live Auctions</a>
+                        <a href="category.html" class="footer-link">Collections</a>
+                        <a href="completed.html" class="footer-link">Archive</a>
+                        <a href="faq.html" class="footer-link">FAQ</a>
+                    </nav>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>About</h5>
+                    <nav aria-label="Footer About Navigation">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                        <a href="sitemap.html" class="footer-link">Sitemap</a>
+                    </nav>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Private Access</h5>
+                    <p class="text-muted small mb-4">Subscribe for exclusive updates on upcoming rare collections.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="https://www.instagram.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0 small text-center">&copy; 2026 AuctionsTable. Curating Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

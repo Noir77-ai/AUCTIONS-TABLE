@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collector Portal - AuctionsTable</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3437/3437288.png">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-minimal" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">AuctionsTable</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="category.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="completed.html">Archive</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item me-3"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item d-none d-lg-block me-3 position-relative">
+                        <div class="search-wrapper">
+                            <input type="text" id="globalSearch" placeholder="Search treasures..." class="search-input">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-lg-2" id="navbarUserContainer">
+                        <a class="btn btn-gold btn-sm px-4" href="login.html">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-12 mt-5 bg-dark border-bottom border-secondary">
+        <div class="container text-center">
+            <span class="subtitle text-accent mb-2 d-block" data-aos="fade-up">Collector Portal</span>
+            <h1 data-aos="fade-up" data-aos-delay="200">Welcome, <span id="portalUserName">Collector</span></h1>
+            <p class="editorial-text mt-3" data-aos="fade-up" data-aos-delay="400">Manage your collections and active offerings.</p>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="py-12">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="bidding-card p-5 sticky-top" style="top: 120px;">
+                        <div class="text-center mb-5">
+                            <div class="p-4 bg-dark rounded-circle d-inline-block mb-3 border border-secondary" style="width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-user-crown fa-2x text-accent"></i>
+                            </div>
+                            <h4 id="sidebarName" class="font-serif">Collector Name</h4>
+                            <p class="text-muted small uppercase letter-spacing-2">Elite Member Since 2026</p>
+                        </div>
+                        
+                        <div class="nav flex-column gap-3">
+                            <button class="filter-btn active w-100" data-bs-toggle="pill" data-bs-target="#activeBids">
+                                <i class="fas fa-gavel me-2"></i>Active Offerings
+                            </button>
+                            <button class="filter-btn w-100" data-bs-toggle="pill" data-bs-target="#wonAuctions">
+                                <i class="fas fa-trophy me-2"></i>Won Collections
+                            </button>
+                            <button class="filter-btn w-100" data-bs-toggle="pill" data-bs-target="#watchlist">
+                                <i class="fas fa-heart me-2"></i>Private Watchlist
+                            </button>
+                            <button class="filter-btn w-100" data-bs-toggle="pill" data-bs-target="#settings">
+                                <i class="fas fa-cog me-2"></i>Account Settings
+                            </button>
+                            <hr class="border-secondary my-4">
+                            <button class="btn btn-outline btn-sm w-100" onclick="logout()">Sign Out</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Panel -->
+                <div class="col-lg-8">
+                    <div class="tab-content">
+                        <!-- Active Bids -->
+                        <div class="tab-pane fade show active" id="activeBids">
+                            <div class="section-label text-start mb-5">
+                                <span class="subtitle">Real-time Activity</span>
+                                <h2>Your Active Bids</h2>
+                            </div>
+                            <div id="activeBidsList" class="row g-4">
+                                <!-- Loaded dynamically -->
+                                <div class="col-12 text-center py-10" id="noActiveBids">
+                                    <p class="text-muted">No active bids found. <a href="category.html" class="text-accent">Browse Collections</a></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Won Auctions -->
+                        <div class="tab-pane fade" id="wonAuctions">
+                            <div class="section-label text-start mb-5">
+                                <span class="subtitle">Success History</span>
+                                <h2>Won Collections</h2>
+                            </div>
+                            <div id="wonAuctionsList" class="row g-4">
+                                <!-- Loaded dynamically -->
+                                <div class="col-12 text-center py-10" id="noWonAuctions">
+                                    <p class="text-muted">No won auctions yet. Start bidding to win!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Watchlist -->
+                        <div class="tab-pane fade" id="watchlist">
+                            <div class="section-label text-start mb-5">
+                                <span class="subtitle">Saved Treasures</span>
+                                <h2>Private Watchlist</h2>
+                            </div>
+                            <div class="gallery-grid" id="watchlistGrid">
+                                <!-- Loaded dynamically -->
+                                <div class="col-12 text-center py-10">
+                                    <p class="text-muted">Your watchlist is empty.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Settings -->
+                        <div class="tab-pane fade" id="settings">
+                            <div class="section-label text-start mb-5">
+                                <span class="subtitle">Profile Management</span>
+                                <h2>Account Settings</h2>
+                            </div>
+                            <div class="bidding-card p-5">
+                                <form id="profileForm">
+                                    <div class="row g-4">
+                                        <div class="col-md-6">
+                                            <label class="price-label mb-2">Display Name</label>
+                                            <input type="text" class="form-control bg-dark text-white border-secondary" id="updateName">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="price-label mb-2">Email Address</label>
+                                            <input type="email" class="form-control bg-dark text-white border-secondary" id="updateEmail" disabled>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-gold">Update Profile</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-10 text-center text-md-start">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a class="navbar-brand mb-4 d-block" href="index.html" style="color: var(--color-accent) !important;">AuctionsTable</a>
+                    <p class="text-muted small">Pakistan's premier destination for rare classic items. Curating only the most exceptional items for discerning collectors.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>Explore</h5>
+                    <a href="index.html" class="footer-link">Live Auctions</a>
+                    <a href="category.html" class="footer-link">Collections</a>
+                    <a href="completed.html" class="footer-link">Archive</a>
+                    <a href="faq.html" class="footer-link">FAQ</a>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>About</h5>
+                    <a href="about.html" class="footer-link">Our Story</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                    <a href="sitemap.html" class="footer-link">Sitemap</a>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Private Access</h5>
+                    <p class="text-muted small">Elite Collector Member</p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-md-start mt-3">
+                        <a href="https://www.instagram.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/fzauctiontable" target="_blank" class="text-muted" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0 small text-center">&copy; 2026 AuctionsTable. Curating Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/script.js"></script>
+</xai:function_call name="execute_command">
+<parameter name="command">del "e:\code\js\chat.js"
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Keys are now shared from script.js to ensure consistency
+            const user = getCurrentUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('portalUserName').textContent = user.name;
+            document.getElementById('sidebarName').textContent = user.name;
+            document.getElementById('updateName').value = user.name;
+            document.getElementById('updateEmail').value = user.email;
+
+            const auctions = getAuctions();
+            const completed = getCompleted();
+            const userBids = JSON.parse(localStorage.getItem(BIDS_KEY) || '[]');
+            const currentUserBids = userBids.filter(b => b.userId === user.id);
+
+            // Load Active Bids
+            const activeBidsList = document.getElementById('activeBidsList');
+            if (currentUserBids.length > 0) {
+                const bidsHtml = currentUserBids.map(bid => {
+                    const auction = auctions.find(a => a.id === bid.auctionId);
+                    if (!auction) return '';
+                    
+                    const isOutbid = auction.currentBid > bid.amount;
+                    
+                    return `
+                        <div class="col-12">
+                            <div class="bidding-card p-4 d-flex align-items-center gap-4">
+                                <img src="${auction.image}" alt="${auction.title}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h4 class="h6 mb-1">${auction.title}</h4>
+                                            <span class="text-muted small uppercase letter-spacing-2">${auction.categoryDisplay}</span>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="small text-muted mb-1">Your Last Bid</div>
+                                            <div class="fw-bold ${isOutbid ? 'text-danger' : 'text-accent'}">Rs. ${bid.amount.toLocaleString()}</div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 d-flex justify-content-between align-items-center">
+                                        <div>
+                                            ${isOutbid ? 
+                                                `<span class="badge bg-danger-subtle text-danger small"><i class="fas fa-arrow-up me-1"></i>Outbid! New: Rs. ${auction.currentBid.toLocaleString()}</span>` : 
+                                                `<span class="badge bg-success-subtle text-success small"><i class="fas fa-check me-1"></i>Highest Bidder</span>`
+                                            }
+                                        </div>
+                                        <a href="item.html?id=${auction.id}" class="btn btn-gold btn-sm px-4">Manage Bid</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                if (bidsHtml) {
+                    activeBidsList.innerHTML = bidsHtml;
+                }
+            }
+
+            // Load Won Auctions
+            const wonAuctionsList = document.getElementById('wonAuctionsList');
+            const currentUserWon = completed.filter(a => a.winnerName === user.name);
+            if (currentUserWon.length > 0) {
+                wonAuctionsList.innerHTML = currentUserWon.map(item => `
+                    <div class="col-12">
+                        <div class="bidding-card p-4 d-flex align-items-center gap-4 border-accent">
+                            <img src="${item.image}" alt="${item.title}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h4 class="h6 mb-1">${item.title} <span class="badge bg-gold text-dark ms-2 small">WON</span></h4>
+                                        <span class="text-muted small uppercase letter-spacing-2">${item.categoryDisplay}</span>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="small text-muted mb-1">Final Price</div>
+                                        <div class="fw-bold text-accent">Rs. ${item.finalPrice.toLocaleString()}</div>
+                                    </div>
+                                </div>
+                                <div class="mt-3 d-flex justify-content-between align-items-center">
+                                    <span class="text-muted small"><i class="fas fa-calendar-check me-1"></i>Won on ${item.soldDate}</span>
+                                    <a href="item.html?id=${item.id}&completed=true" class="btn btn-outline-gold btn-sm px-4">View Certificate</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Load Watchlist
+            const watchlist = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
+            const watchlistItems = auctions.filter(a => watchlist.includes(a.id));
+            
+            const watchlistGrid = document.getElementById('watchlistGrid');
+            if (watchlistItems.length > 0) {
+                watchlistGrid.innerHTML = watchlistItems.map(a => createGalleryItem(a)).join('');
+            } else {
+                watchlistGrid.innerHTML = `
+                    <div class="col-12 text-center py-10">
+                        <p class="text-muted">Your watchlist is empty. <a href="category.html" class="text-accent">Add some treasures!</a></p>
+                    </div>`;
+            }
+
+            // Handle Profile Update
+            document.getElementById('profileForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                user.name = document.getElementById('updateName').value;
+                localStorage.setItem(USER_KEY, JSON.stringify(user));
+                
+                const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+                const idx = users.findIndex(u => u.email === user.email);
+                if (idx !== -1) {
+                    users[idx].name = user.name;
+                    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+                }
+                
+                if (typeof showToast === 'function') {
+                    showToast('Profile updated successfully!');
+                } else {
+                    alert('Profile updated successfully!');
+                }
+                setTimeout(() => location.reload(), 1500);
+            });
+
+            // Switch to specific tab if provided in URL
+            const params = new URLSearchParams(window.location.search);
+            const tabId = params.get('tab');
+            if (tabId) {
+                const tabTrigger = document.querySelector(`[data-bs-target="#${tabId}"]`);
+                if (tabTrigger) {
+                    const tab = new bootstrap.Tab(tabTrigger);
+                    tab.show();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

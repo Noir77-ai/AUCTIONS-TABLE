@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details - AuctionsTable</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3437/3437288.png">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" as="style">
+    <link rel="preload" href="js/script.js" as="script">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Skip to Content for Accessibility -->
+    <a href="#mainContent" class="visually-hidden-focusable">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-minimal" id="mainNav" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="AuctionsTable Home">AuctionsTable</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="category.html" aria-current="page">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="completed.html">Archive</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item me-3"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item d-none d-lg-block me-3 position-relative">
+                        <div class="search-wrapper">
+                            <label for="globalSearch" class="visually-hidden">Search treasures</label>
+                            <input type="text" id="globalSearch" placeholder="Search treasures..." class="search-input">
+                            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-lg-2" id="navbarUserContainer">
+                        <a class="btn btn-gold btn-sm px-4" href="login.html">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Watchlist Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="watchlistToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" style="background:var(--color-surface);border:1px solid var(--color-border);">
+            <div class="toast-header" style="background:var(--color-surface);border-bottom:1px solid var(--color-border);">
+                <strong class="me-auto" style="color:var(--color-accent);"><i class="fas fa-check-circle me-2"></i>Success</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" style="color:var(--color-text-main);" id="watchlistToastMsg"></div>
+        </div>
+    </div>
+
+
+
+    <!-- Login Modal for Bidding -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--color-surface); border: 1px solid var(--color-border);">
+                <div class="modal-header border-0">
+                    <h2 class="modal-title h5" id="loginModalLabel" style="color: var(--color-accent);">
+                        <i class="fas fa-lock me-2" aria-hidden="true"></i>Login Required
+                    </h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-user-circle" style="font-size: 4rem; color: var(--color-accent); margin-bottom: 20px;" aria-hidden="true"></i>
+                    <h3 style="color: var(--color-white); margin-bottom: 15px;">Please login to place a bid</h3>
+                    <p style="color: var(--color-text-muted);">You need to create a free account or login to place bids on this auction item.</p>
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <a href="login.html" class="btn btn-gold" aria-label="Login to your account">
+                            <i class="fas fa-sign-in-alt me-2" aria-hidden="true"></i>Login
+                        </a>
+                        <a href="login.html" class="btn btn-outline-light btn-sm" aria-label="Create a new account">
+                            <i class="fas fa-user-plus me-2" aria-hidden="true"></i>Create Account
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Section -->
+    <main id="mainContent">
+        <div id="itemDetailContainer">
+            <!-- Loaded dynamically via script.js -->
+        </div>
+    </main>
+
+    <!-- Mobile Sticky Bid Bar (for item detail) -->
+    <div class="mobile-sticky-bid" id="mobileStickyBid" role="complementary" aria-label="Quick Bid Bar">
+        <div class="small fw-bold" id="mobileCurrentBid">--</div>
+        <button class="btn btn-gold btn-sm px-4" onclick="document.getElementById('bidAmount').focus()" aria-label="Jump to bid input">Place Bid</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="row g-10">
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand mb-4 d-block" href="index.html" style="color: var(--color-accent) !important;" aria-label="AuctionsTable Home">AuctionsTable</a>
+                    <p class="text-muted small pe-lg-5">Pakistan's premier destination for rare classic items. Curating only the most exceptional items for discerning collectors.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="https://www.instagram.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Explore</h5>
+                    <nav aria-label="Footer Explore Navigation">
+                        <a href="index.html" class="footer-link">Live Auctions</a>
+                        <a href="category.html" class="footer-link">Collections</a>
+                        <a href="completed.html" class="footer-link">Archive</a>
+                        <a href="faq.html" class="footer-link">FAQ</a>
+                    </nav>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>About</h5>
+                    <nav aria-label="Footer About Navigation">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                        <a href="sitemap.html" class="footer-link">Sitemap</a>
+                    </nav>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Customer Support</h5>
+                    <p class="text-muted small mb-4">Subscribe for exclusive updates on upcoming rare collections.</p>
+                    <form class="d-flex gap-2" aria-label="Newsletter Subscription">
+                        <label for="newsletterEmail" class="visually-hidden">Email Address</label>
+                        <input type="email" id="newsletterEmail" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-gold btn-sm px-3">Join</button>
+                    </form>
+                    <div class="mt-4 pt-2">
+                        <a href="contact.html" class="footer-link" aria-label="Contact Support"><i class="fas fa-headset me-2" aria-hidden="true"></i>Contact Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0 small text-center">&copy; 2026 AuctionsTable. Curating Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

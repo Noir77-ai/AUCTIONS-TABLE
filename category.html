@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - AuctionsTable</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3437/3437288.png">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" as="style">
+    <link rel="preload" href="js/script.js" as="script">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Skip to Content for Accessibility -->
+    <a href="#mainContent" class="visually-hidden-focusable">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-minimal" id="mainNav" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="AuctionsTable Home">AuctionsTable</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="category.html" aria-current="page">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="completed.html">Archive</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item me-3"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item d-none d-lg-block me-3 position-relative">
+                        <div class="search-wrapper">
+                            <label for="globalSearch" class="visually-hidden">Search treasures</label>
+                            <input type="text" id="globalSearch" placeholder="Search treasures..." class="search-input">
+                            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-lg-2" id="navbarUserContainer">
+                        <a class="btn btn-gold btn-sm px-4" href="login.html">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-12 bg-dark border-bottom border-secondary" role="banner">
+        <div class="container text-center">
+            <span class="subtitle text-accent mb-2 d-block" data-aos="fade-up">Curated Collections</span>
+            <h1 data-aos="fade-up" data-aos-delay="200">The Collection Gallery</h1>
+            <p class="editorial-text mt-3" data-aos="fade-up" data-aos-delay="400">Discover a world of exceptional craftsmanship and cultural significance.</p>
+        </div>
+    </header>
+
+    <!-- Category Content -->
+    <main class="py-12" id="mainContent">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Sidebar Filters -->
+                <aside class="col-lg-3">
+                    <div class="sidebar-filters" role="search" aria-label="Collection Filters">
+                        <div class="filter-group">
+                            <h2 class="filter-label">Curated Selection</h2>
+                            <div class="d-flex flex-column gap-2">
+                                <button class="filter-btn active" data-filter="all" aria-pressed="true">All Collections</button>
+                                <button class="filter-btn" data-filter="paintings" aria-pressed="false">Fine Art</button>
+                                <button class="filter-btn" data-filter="furniture" aria-pressed="false">Classic Furniture</button>
+                                <button class="filter-btn" data-filter="antiques" aria-pressed="false">Rare Antiques</button>
+                                <button class="filter-btn" data-filter="jewelry" aria-pressed="false">Exquisite Jewelry</button>
+                                <button class="filter-btn" data-filter="watches" aria-pressed="false">Luxury Watches</button>
+                                <button class="filter-btn" data-filter="cars" aria-pressed="false">Classic Cars</button>
+                                <button class="filter-btn" data-filter="books" aria-pressed="false">Rare Books</button>
+                                <button class="filter-btn" data-filter="sculptures" aria-pressed="false">Fine Sculpture</button>
+                                <button class="filter-btn" data-filter="coins" aria-pressed="false">Rare Coins</button>
+                                <button class="filter-btn" data-filter="textiles" aria-pressed="false">Rare Textiles</button>
+                                <button class="filter-btn" data-filter="weapons" aria-pressed="false">Ancient Arms</button>
+                                <button class="filter-btn" data-filter="glass" aria-pressed="false">Fine Glass</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="priceFilter" class="filter-label">Valuation Range</label>
+                            <select class="form-control bg-dark text-white border-secondary" id="priceFilter" aria-label="Filter by Price">
+                                <option value="all">All Valuations</option>
+                                <option value="low">Below Rs. 100,000</option>
+                                <option value="mid">Rs. 100,000 - 1,000,000</option>
+                                <option value="high">Above Rs. 1,000,000</option>
+                            </select>
+                        </div>
+
+                        <div class="mt-8">
+                            <button class="btn btn-outline btn-sm w-100" onclick="window.location.reload()" aria-label="Reset all filters">Reset Filters</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Content Grid -->
+                <section class="col-lg-9" aria-labelledby="galleryHeading">
+                    <div class="d-flex justify-content-between align-items-center mb-8">
+                        <h2 id="galleryHeading" class="h4 mb-0 uppercase letter-spacing-2">Current Offerings</h2>
+                        <span class="small text-muted" id="itemCountDisplay">Showing all artifacts</span>
+                    </div>
+                    <div class="gallery-grid" id="categoryGrid" role="region" aria-live="polite">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="row g-10 text-center text-md-start">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a class="navbar-brand mb-4 d-block" href="index.html" style="color: var(--color-accent) !important;" aria-label="AuctionsTable Home">AuctionsTable</a>
+                    <p class="text-muted small">Pakistan's premier destination for rare classic items. Curating only the most exceptional items for discerning collectors.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="https://www.instagram.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>Explore</h5>
+                    <nav aria-label="Footer Explore Navigation">
+                        <a href="index.html" class="footer-link">Live Auctions</a>
+                        <a href="category.html" class="footer-link">Collections</a>
+                        <a href="completed.html" class="footer-link">Archive</a>
+                        <a href="faq.html" class="footer-link">FAQ</a>
+                    </nav>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>About</h5>
+                    <nav aria-label="Footer About Navigation">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                        <a href="sitemap.html" class="footer-link">Sitemap</a>
+                    </nav>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Customer Support</h5>
+                    <p class="text-muted small mb-4">Subscribe for exclusive updates on upcoming rare collections.</p>
+                    <form class="d-flex gap-2" aria-label="Newsletter Subscription">
+                        <label for="newsletterEmail" class="visually-hidden">Email Address</label>
+                        <input type="email" id="newsletterEmail" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-gold btn-sm px-3">Join</button>
+                    </form>
+                    <div class="mt-4 pt-2">
+                        <a href="contact.html" class="footer-link" aria-label="Contact Support"><i class="fas fa-headset me-2" aria-hidden="true"></i>Contact Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0 small text-center">&copy; 2026 AuctionsTable. Curating Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

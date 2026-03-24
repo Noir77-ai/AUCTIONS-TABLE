@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FZ AuctionsTable - Premium Auction Platform</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3437/3437288.png">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" as="style">
+    <link rel="preload" href="js/script.js" as="script">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Skip to Content for Accessibility -->
+    <a href="#mainContent" class="visually-hidden-focusable">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-minimal" id="mainNav" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="AuctionsTable Home">AuctionsTable</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="category.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="completed.html">Archive</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item me-3"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item d-none d-lg-block me-3 position-relative">
+                        <div class="search-wrapper">
+                            <label for="globalSearch" class="visually-hidden">Search treasures</label>
+                            <input type="text" id="globalSearch" placeholder="Search treasures..." class="search-input">
+                            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-lg-2" id="navbarUserContainer">
+                        <a class="btn btn-gold btn-sm px-4" href="login.html">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cinematic Hero Slideshow -->
+    <header class="hero-cinematic" id="heroSlideshow" role="banner">
+        <div class="slideshow-container">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1920&q=80" class="hero-bg-image" alt="Luxury Interior Gallery">
+                <div class="hero-overlay-gradient" aria-hidden="true"></div>
+                <div class="container">
+                    <div class="hero-cinematic-content">
+                        <span class="subtitle" data-aos="fade-up">Our Story</span>
+                        <h1 data-aos="fade-up" data-aos-delay="200">The Art of Collection</h1>
+                        <p class="editorial-text mb-5" data-aos="fade-up" data-aos-delay="400">Discover exceptional masterpieces and rare artifacts from Pakistan's most prestigious private collections.</p>
+                        <div class="d-flex gap-4" data-aos="fade-up" data-aos-delay="600">
+                            <a href="category.html" class="btn btn-gold" aria-label="View Collections">View Collections</a>
+                            <a href="about.html" class="btn btn-outline" aria-label="About Us">About Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slides can be added dynamically or statically -->
+        </div>
+    </header>
+
+    <main id="mainContent">
+        <!-- Horizontal Collections Section -->
+        <section class="py-12 bg-black overflow-hidden" aria-labelledby="featuredAuctionsHeading">
+            <div class="container-fluid px-lg-5">
+                <div class="d-flex justify-content-between align-items-end mb-6" data-aos="fade-up">
+                    <div class="section-label text-start mb-0">
+                        <span class="subtitle">Live Now</span>
+                        <h2 id="featuredAuctionsHeading">Featured Auctions</h2>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-outline btn-sm" onclick="scrollCollection('liveAuctionsRow', -400)" aria-label="Scroll left"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <button class="btn btn-outline btn-sm" onclick="scrollCollection('liveAuctionsRow', 400)" aria-label="Scroll right"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="collection-row" id="liveAuctionsRow" role="region" aria-live="polite">
+                    <!-- Dynamically loaded with horizontal cards -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Rare Collections Gallery (Masonry Style) -->
+        <section class="py-12" aria-labelledby="rareCollectionsHeading">
+            <div class="container">
+                <div class="section-label text-center mb-10" data-aos="fade-up">
+                    <span class="subtitle">Discover Collections</span>
+                    <h2 id="rareCollectionsHeading">Rare Collections</h2>
+                    <p class="editorial-text mt-3 mx-auto" style="max-width: 600px;">A hand-picked selection of the most significant pieces currently available in our archive.</p>
+                </div>
+                <div class="gallery-grid" id="rareCollectionsGrid">
+                    <!-- Dynamically loaded with masonry items -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Ending Soon (Gallery Style) -->
+        <section class="py-12 bg-dark" aria-labelledby="endingSoonHeading">
+            <div class="container">
+                <div class="section-label text-start mb-8" data-aos="fade-up">
+                    <span class="subtitle">Final Call</span>
+                    <h2 id="endingSoonHeading">Ending Soon</h2>
+                </div>
+                <div class="row g-4" id="endingSoonContainer">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Section -->
+        <section class="trust-section" aria-label="Statistics and Trust">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-3 col-6">
+                        <article class="stat-box">
+                            <span class="stat-number">15k+</span>
+                            <span class="stat-label">Successful Sales</span>
+                        </article>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <article class="stat-box">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Cities Served</span>
+                        </article>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <article class="stat-box">
+                            <span class="stat-number">Rs. 250M</span>
+                            <span class="stat-label">Total Volume</span>
+                        </article>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <article class="stat-box">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Expert Support</span>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="py-12 bg-dark border-top border-secondary" aria-labelledby="browseCategoriesHeading">
+            <div class="container">
+                <div class="section-label pt-4" data-aos="fade-up">
+                    <span class="subtitle">Browse by Collection</span>
+                    <h2 id="browseCategoriesHeading">Browse by Category</h2>
+                </div>
+                <div class="category-preview-grid">
+                    <a href="category.html?cat=furniture" class="category-item" data-aos="fade-up" aria-label="Browse Furniture">
+                        <div class="category-content">
+                            <i class="fas fa-couch" aria-hidden="true"></i>
+                            <h3>Furniture</h3>
+                        </div>
+                    </a>
+                    <a href="category.html?cat=paintings" class="category-item" data-aos="fade-up" data-aos-delay="100" aria-label="Browse Paintings">
+                        <div class="category-content">
+                            <i class="fas fa-paint-brush" aria-hidden="true"></i>
+                            <h3>Paintings</h3>
+                        </div>
+                    </a>
+                    <a href="category.html?cat=jewelry" class="category-item" data-aos="fade-up" data-aos-delay="200" aria-label="Browse Jewelry">
+                        <div class="category-content">
+                            <i class="fas fa-gem" aria-hidden="true"></i>
+                            <h3>Jewelry</h3>
+                        </div>
+                    </a>
+                    <a href="category.html?cat=cars" class="category-item" data-aos="fade-up" data-aos-delay="300" aria-label="Browse Classic Cars">
+                        <div class="category-content">
+                            <i class="fas fa-car" aria-hidden="true"></i>
+                            <h3>Classic Cars</h3>
+                        </div>
+                    </a>
+                    <a href="category.html?cat=antiques" class="category-item" data-aos="fade-up" data-aos-delay="400" aria-label="Browse Antiques">
+                        <div class="category-content">
+                            <i class="fas fa-history" aria-hidden="true"></i>
+                            <h3>Antiques</h3>
+                        </div>
+                    </a>
+                    <a href="category.html?cat=watches" class="category-item" data-aos="fade-up" data-aos-delay="500" aria-label="Browse Watches">
+                        <div class="category-content">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                            <h3>Watches</h3>
+                        </div>
+                    </a>
+                    <a href="category.html?cat=books" class="category-item" data-aos="fade-up" data-aos-delay="600" aria-label="Browse Books">
+                        <div class="category-content">
+                            <i class="fas fa-book" aria-hidden="true"></i>
+                            <h3>Rare Books</h3>
+                        </div>
+                    </a>
+                    <a href="category.html?cat=sculptures" class="category-item" data-aos="fade-up" data-aos-delay="700" aria-label="Browse Sculptures">
+                        <div class="category-content">
+                            <i class="fas fa-monument" aria-hidden="true"></i>
+                            <h3>Sculptures</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-12" aria-labelledby="ctaHeading">
+            <div class="container text-center">
+                <div class="bidding-card" data-aos="zoom-in">
+                    <h2 id="ctaHeading" class="mb-3">Ready to Start Bidding?</h2>
+                    <p class="text-muted mb-5">Join our exclusive community of collectors and enthusiasts.</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <a href="login.html" class="btn btn-gold" aria-label="Create Private Account">Create Private Account</a>
+                        <button onclick="resetDemo()" class="btn btn-outline" aria-label="Reset Experience">Reset Experience</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="row g-10">
+                <div class="col-lg-4 col-md-6 mb-5 mb-lg-0">
+                    <a class="navbar-brand mb-4 d-block" href="index.html" style="color: var(--color-accent) !important;" aria-label="FZ AuctionsTable Home">FZ AuctionsTable</a>
+                    <p class="text-muted small pe-lg-5">Pakistan's premier destination for rare classic items and artistic masterpieces. We curate only the most exceptional items for discerning collectors.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="https://www.instagram.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>Explore</h5>
+                    <nav aria-label="Footer Explore Navigation">
+                        <a href="index.html" class="footer-link">Live Auctions</a>
+                        <a href="category.html" class="footer-link">Collections</a>
+                        <a href="completed.html" class="footer-link">Sales Archive</a>
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="faq.html" class="footer-link">FAQ</a>
+                    </nav>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>Collections</h5>
+                    <nav aria-label="Footer Collections Navigation">
+                        <a href="category.html?cat=paintings" class="footer-link">Fine Art</a>
+                        <a href="category.html?cat=furniture" class="footer-link">Furniture</a>
+                        <a href="category.html?cat=antiques" class="footer-link">Antiques</a>
+                        <a href="category.html?cat=jewelry" class="footer-link">Jewelry</a>
+                    </nav>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Customer Support</h5>
+                    <p class="text-muted small mb-4">Subscribe for exclusive updates on upcoming rare collections.</p>
+                    <form class="d-flex gap-2" aria-label="Newsletter Subscription">
+                        <label for="newsletterEmail" class="visually-hidden">Email Address</label>
+                        <input type="email" id="newsletterEmail" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-gold btn-sm px-3">Join</button>
+                    </form>
+                    <div class="mt-4 pt-2">
+                        <a href="contact.html" class="footer-link" aria-label="Contact Support"><i class="fas fa-headset me-2" aria-hidden="true"></i>Contact Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                    <p class="mb-0">&copy; 2026 AuctionsTable. Curating Excellence.</p>
+                    <nav class="d-flex gap-4" aria-label="Footer Legal Navigation">
+                        <a href="disclaimer.html" class="text-muted small">Disclaimer</a>
+                        <a href="sitemap.html" class="text-muted small">Sitemap</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+<script src="js/script.js" defer></script>
+</xai:function_call name="edit_file">
+<parameter name="path">e:/code/dashboard.html
+</body>
+</html>

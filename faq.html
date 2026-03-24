@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions - AuctionsTable</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3437/3437288.png">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" as="style">
+    <link rel="preload" href="js/script.js" as="script">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .faq-accordion .accordion-item {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            margin-bottom: var(--space-3);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .faq-accordion .accordion-button {
+            background: var(--color-surface);
+            color: var(--color-white);
+            padding: var(--space-4);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            box-shadow: none;
+            border: none;
+        }
+        .faq-accordion .accordion-button:not(.collapsed) {
+            color: var(--color-accent);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .faq-accordion .accordion-button::after {
+            filter: invert(1) brightness(2);
+        }
+        .faq-accordion .accordion-body {
+            background: var(--color-dark);
+            color: var(--color-text-muted);
+            padding: var(--space-4);
+            line-height: 1.8;
+        }
+        .faq-category-card {
+            background: var(--color-dark);
+            border: 1px solid var(--color-border);
+            padding: var(--space-4);
+            transition: var(--transition-fast);
+            cursor: pointer;
+            text-align: center;
+        }
+        .faq-category-card:hover, .faq-category-card.active {
+            border-color: var(--color-accent);
+            background: var(--color-accent-muted);
+        }
+        .faq-category-card i {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: var(--space-2);
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-minimal" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">AuctionsTable</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="category.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="completed.html">Archive</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item me-3"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2" id="navbarUserContainer">
+                        <a class="btn btn-gold btn-sm px-4" href="login.html">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-12 mt-5 bg-dark border-bottom border-secondary">
+        <div class="container text-center">
+            <span class="subtitle text-accent mb-2 d-block" data-aos="fade-up">Support Center</span>
+            <h1 data-aos="fade-up" data-aos-delay="200">Frequently Asked Questions</h1>
+            <p class="editorial-text mt-3" data-aos="fade-up" data-aos-delay="400">Everything you need to know about our premium auction process.</p>
+        </div>
+    </header>
+
+    <main class="py-16" id="mainContent">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion faq-accordion" id="faqAccordion">
+                        <!-- Bidding & Auctions -->
+                        <div class="accordion-item" data-aos="fade-up">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How do I place a bid on an artifact?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    To place a bid, you must first create a private account and sign in. Navigate to your desired artifact's detail page, enter your bid amount (must be at least the minimum increment), and click "Place Private Bid." Your bid will be securely recorded in our system.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item" data-aos="fade-up">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What is the "Double Bid Instant Win" feature?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our unique "Instant Win" logic allows you to bypass the traditional auction timer. If you place a bid that is 2x (double) or more than the current bid price, the auction ends immediately, and you are declared the winner.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item" data-aos="fade-up">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Are the items authenticated?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, every item curated for AuctionsTable undergoes a rigorous vetting process by our team of legacy experts. We guarantee "Pristine Gallery Grade" condition and provide a "Certified Legacy" certificate for every won auction.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item" data-aos="fade-up">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    What happens after I win an auction?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Once you win an auction (either by timer expiration or Instant Win), the item is moved to the "Sales Archive." You can view your won items in your Dashboard under the "Won Collections" tab, where you can also access the certificate of authenticity.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item" data-aos="fade-up">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    How does delivery work?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We offer "White Glove Delivery" for all high-value items. Our logistics team handles the packaging and transport with extreme care to ensure your treasure arrives in perfect condition. Delivery timelines vary based on the artifact's nature and your location.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item" data-aos="fade-up">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                    Can I cancel a bid?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Bids placed on AuctionsTable are considered legally binding commitments to purchase. Once a private bid is placed, it cannot be canceled. This ensures the integrity and fairness of the auction for all participants.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-12" data-aos="fade-up">
+                        <h3 class="h4 mb-4">Still have questions?</h3>
+                        <p class="text-muted mb-6">Our expert curators are available 24/7 to assist you with any inquiries.</p>
+                        <a href="contact.html" class="btn btn-gold">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-10 text-center text-md-start">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a class="navbar-brand mb-4 d-block" href="index.html" style="color: var(--color-accent) !important;">AuctionsTable</a>
+                    <p class="text-muted small">Pakistan's premier destination for rare classic items. Curating only the most exceptional items for discerning collectors.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-center justify-content-md-start">
+                        <a href="https://www.instagram.com/fzauctiontable" target="_blank" class="text-muted"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/fzauctiontable" target="_blank" class="text-muted"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/fzauctiontable" target="_blank" class="text-muted"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>Explore</h5>
+                    <a href="index.html" class="footer-link">Live Auctions</a>
+                    <a href="category.html" class="footer-link">Collections</a>
+                    <a href="completed.html" class="footer-link">Archive</a>
+                    <a href="faq.html" class="footer-link">FAQ</a>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>About</h5>
+                    <a href="about.html" class="footer-link">Our Story</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                    <a href="sitemap.html" class="footer-link">Sitemap</a>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Newsletter</h5>
+                    <p class="text-muted small mb-4">Subscribe for exclusive updates on upcoming rare collections.</p>
+                    <form class="d-flex gap-2">
+                        <input type="email" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-gold btn-sm px-3">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0 small text-center">&copy; 2026 AuctionsTable. Curating Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

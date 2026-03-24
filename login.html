@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private Access - AuctionsTable</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3437/3437288.png">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" as="style">
+    <link rel="preload" href="js/script.js" as="script">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        }
+        .auth-card-premium {
+            background: var(--color-dark);
+            border: 1px solid var(--color-border);
+            padding: var(--space-6);
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-premium);
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to Content for Accessibility -->
+    <a href="#mainContent" class="visually-hidden-focusable">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-minimal" role="navigation" aria-label="Simple Navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="AuctionsTable Home">AuctionsTable</a>
+        </div>
+    </nav>
+
+    <!-- Auth Content -->
+    <main class="auth-container" id="mainContent">
+        <section class="auth-card-premium" data-aos="zoom-in" aria-labelledby="authHeading">
+            <!-- Login Form -->
+            <div id="loginCard">
+                <div class="text-center mb-5">
+                    <span class="subtitle text-accent">Welcome Back Ascent
+                    <h1 class="mt-2 h2" id="authHeading">Private Access</h1>
+                </div>
+                
+                <form id="loginForm" aria-label="Login Form">
+                    <div class="mb-4">
+                        <label for="loginEmail" class="price-label mb-2">Email Address</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="your@email.com" required aria-required="true">
+                    </div>
+                    <div class="mb-4">
+                        <label for="loginPassword" class="price-label mb-2">Secure Password</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required aria-required="true">
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-5">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label small text-muted" for="rememberMe">Remember Session</label>
+                        </div>
+                        <a href="#" id="forgotAccessLink" class="forgot-access small text-accent" style="color: #c9a646 !important; font-weight: 600; text-decoration: none; padding: 4px 8px; border-radius: 4px; transition: all 0.3s ease; display: inline-block;">Forgot Access?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-gold w-100 mb-4">Sign In</button>
+                    <div id="loginAlert" class="alert-message mb-4" role="alert" aria-live="polite"></div>
+                </form>
+                
+                <div class="text-center">
+                    <a href="#" id="showRegister" class="text-accent forgot-toggle" style="color: #c9a646 !important; font-weight: 600; text-decoration: none; padding: 4px 8px; border-radius: 4px; transition: all 0.3s ease; display: inline-block;" aria-label="Switch to registration form">Create Private Account</a>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerCard" style="display: none;">
+                <div class="text-center mb-5">
+                    <span class="subtitle text-accent">Join the Circle</span>
+                    <h2 class="mt-2">Create Account</h2>
+                </div>
+                
+                <form id="registerForm" aria-label="Registration Form">
+                    <div class="mb-4">
+                        <label for="regName" class="price-label mb-2">Full Name</label>
+                        <input type="text" class="form-control" id="regName" placeholder="Full name" required pattern="^[A-Za-z\s]+$" title="Please enter only letters and spaces" aria-required="true">
+                    </div>
+                    <div class="mb-4">
+                        <label for="regEmail" class="price-label mb-2">Email Address</label>
+                        <input type="email" class="form-control" id="regEmail" placeholder="your@email.com" required aria-required="true">
+                    </div>
+                    <div class="mb-4">
+                        <label for="regPassword" class="price-label mb-2">Password</label>
+                        <input type="password" class="form-control" id="regPassword" placeholder="Min. 8 characters" required minlength="8" aria-required="true">
+                    </div>
+                    <div class="mb-5">
+                        <label for="regConfirmPassword" class="price-label mb-2">Confirm Password</label>
+                        <input type="password" class="form-control" id="regConfirmPassword" placeholder="Confirm password" required aria-required="true">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-gold w-100 mb-4">Register Account</button>
+                    <div id="registerAlert" class="alert-message mb-4" role="alert" aria-live="polite"></div>
+                </form>
+                
+                <div class="text-center">
+                    <a href="#" id="showLogin" class="text-accent forgot-toggle" style="color: #c9a646 !important; font-weight: 600; text-decoration: none; padding: 4px 8px; border-radius: 4px; transition: all 0.3s ease; display: inline-block;" aria-label="Switch to sign in form">Sign In</a>
+                </div>
+            </div>
+
+            <!-- Forgot Password Modal -->
+            <div id="forgotPasswordModal" class="forgot-modal" style="display: none;">
+                <div class="text-center mb-5">
+                    <span class="subtitle text-accent">Reset Access</span>
+                    <h2 class="mt-2">Forgot Password</h2>
+                </div>
+                
+                <form id="forgotPasswordForm" aria-label="Reset Password Form">
+                    <div class="mb-4">
+                        <label for="resetEmail" class="price-label mb-2">Email Address</label>
+                        <input type="email" class="form-control" id="resetEmail" placeholder="your@gmail.com" required aria-required="true">
+                    </div>
+                    <div class="mb-5">
+                        <label for="newPassword" class="price-label mb-2">New Password</label>
+                        <input type="password" class="form-control" id="newPassword" placeholder="••••••••" required minlength="8" aria-required="true">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-gold w-100 mb-3">Reset Password</button>
+                    <button type="button" id="cancelReset" class="btn btn-outline w-100">Cancel</button>
+                    <div id="resetAlert" class="alert-message mt-4" role="alert" aria-live="polite"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-8" role="contentinfo">
+        <div class="container text-center">
+            <div class="d-flex justify-content-center gap-3 mb-4">
+                <a href="https://www.instagram.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.facebook.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="https://x.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+            </div>
+            <div class="d-flex justify-content-center gap-4 mb-4">
+                <a href="index.html" class="footer-link small mb-0">Home</a>
+                <a href="faq.html" class="footer-link small mb-0">FAQ</a>
+                <a href="contact.html" class="footer-link small mb-0">Support</a>
+            </div>
+            <p class="small text-muted mb-0">&copy; 2026 AuctionsTable. Curating Excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

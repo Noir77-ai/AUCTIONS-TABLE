@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AuctionsTable</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3437/3437288.png">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" as="style">
+    <link rel="preload" href="js/script.js" as="script">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Skip to Content for Accessibility -->
+    <a href="#mainContent" class="visually-hidden-focusable">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-minimal" id="mainNav" role="navigation" aria-label="Main Navigation">
+        <div class="container">
+            <a class="navbar-brand" href="index.html" aria-label="AuctionsTable Home">AuctionsTable</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Auctions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="category.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="completed.html">Archive</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html" aria-current="page">About</a></li>
+                    <li class="nav-item me-3"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item d-none d-lg-block me-3 position-relative">
+                        <div class="search-wrapper">
+                            <label for="globalSearch" class="visually-hidden">Search treasures</label>
+                            <input type="text" id="globalSearch" placeholder="Search treasures..." class="search-input">
+                            <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                        </div>
+                    </li>
+                    <li class="nav-item ms-lg-2" id="navbarUserContainer">
+                        <a class="btn btn-gold btn-sm px-4" href="login.html">Sign In</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="py-12 bg-dark border-bottom border-secondary" role="banner">
+        <div class="container text-center">
+            <span class="subtitle text-accent mb-2 d-block" data-aos="fade-up">Legacy & Vision</span>
+            <h1 data-aos="fade-up" data-aos-delay="200">About Us</h1>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <main class="py-16 mt-5" id="mainContent">
+        <div class="container">
+            <div class="row align-items-center g-5 mb-16">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="gallery-main shadow-premium rounded-lg overflow-hidden border border-secondary">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80" alt="Exquisite Art Gallery Interior" loading="lazy" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="ps-lg-5">
+                        <section class="section-label text-start mb-6">
+                            <span class="subtitle">Our Story</span>
+                            <h2 class="display-5 font-serif">A Legacy of Curation</h2>
+                        </section>
+                        <p class="editorial-text mb-5">Founded in 1999, AuctionsTable has evolved from a small family estate into Pakistan's premier destination for rare classic items. We are dedicated to the preservation and appreciation of cultural treasures.</p>
+                        <p class="text-muted mb-8">Our platform serves as a bridge between history and the modern collector, ensuring that every masterpiece finds its rightful home through a transparent and secure bidding process.</p>
+                        
+                        <div class="row g-4 pt-4 border-top border-secondary">
+                            <div class="col-6">
+                                <article class="stat-box text-start p-0">
+                                    <span class="stat-number">25</span>
+                                    <span class="stat-label uppercase letter-spacing-2">Years of Excellence</span>
+                                </article>
+                            </div>
+                            <div class="col-6">
+                                <article class="stat-box text-start p-0">
+                                    <span class="stat-number">100%</span>
+                                    <span class="stat-label uppercase letter-spacing-2">Authenticity Verified</span>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decorative Divider -->
+            <div class="row mb-16">
+                <div class="col-12 text-center">
+                    <div class="divider-line mx-auto" style="width: 100px; height: 1px; background: var(--color-border);"></div>
+                </div>
+            </div>
+
+            <div class="row g-5 text-center mb-16">
+                <div class="col-12" data-aos="fade-up">
+                    <div class="section-label mb-10">
+                        <span class="subtitle">Guiding Principles</span>
+                        <h2>The Pillars of AuctionsTable</h2>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up">
+                    <article class="bidding-card h-100 p-8">
+                        <div class="p-4 bg-dark rounded-circle d-inline-block mb-4 border border-secondary">
+                            <i class="fas fa-bullseye text-accent fa-2x" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="h5 mb-4 uppercase letter-spacing-2">Our Mission</h3>
+                        <p class="text-muted small">To provide a trusted, transparent, and enjoyable auction experience that connects collectors with authentic Pakistani collections.</p>
+                    </article>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <article class="bidding-card h-100 p-8">
+                        <div class="p-4 bg-dark rounded-circle d-inline-block mb-4 border border-secondary">
+                            <i class="fas fa-shield-alt text-accent fa-2x" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="h5 mb-4 uppercase letter-spacing-2">Trust & Integrity</h3>
+                        <p class="text-muted small">We maintain the highest standards of honesty and transparency, ensuring every transaction is secure and verified.</p>
+                    </article>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <article class="bidding-card h-100 p-8">
+                        <div class="p-4 bg-dark rounded-circle d-inline-block mb-4 border border-secondary">
+                            <i class="fas fa-star text-accent fa-2x" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="h5 mb-4 uppercase letter-spacing-2">Quality First</h3>
+                        <p class="text-muted small">Every item is carefully vetted by our collection experts to ensure authenticity and premium quality.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="row g-10 text-center text-md-start">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a class="navbar-brand mb-4 d-block" href="index.html" style="color: var(--color-accent) !important;" aria-label="AuctionsTable Home">AuctionsTable</a>
+                    <p class="text-muted small pe-lg-5">Pakistan's premier destination for rare classic items. Curating only the most exceptional items for discerning collectors.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="https://www.instagram.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="https://x.com/fzauctiontable" target="_blank" class="text-muted" aria-label="Follow us on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>Explore</h5>
+                    <nav aria-label="Footer Explore Navigation">
+                        <a href="index.html" class="footer-link">Live Auctions</a>
+                        <a href="category.html" class="footer-link">Collections</a>
+                        <a href="completed.html" class="footer-link">Archive</a>
+                        <a href="faq.html" class="footer-link">FAQ</a>
+                    </nav>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-lg-0">
+                    <h5>About</h5>
+                    <nav aria-label="Footer About Navigation">
+                        <a href="about.html" class="footer-link">Our Story</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                        <a href="sitemap.html" class="footer-link">Sitemap</a>
+                    </nav>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Customer Support</h5>
+                    <p class="text-muted small mb-4">Subscribe for exclusive updates on upcoming rare collections.</p>
+                    <form class="d-flex gap-2" aria-label="Newsletter Subscription">
+                        <label for="newsletterEmail" class="visually-hidden">Email Address</label>
+                        <input type="email" id="newsletterEmail" class="form-control form-control-sm bg-dark border-secondary text-white" placeholder="Email Address" required>
+                        <button type="submit" class="btn btn-gold btn-sm px-3">Join</button>
+                    </form>
+                    <div class="mt-4 pt-2">
+                        <a href="contact.html" class="footer-link" aria-label="Contact Support"><i class="fas fa-headset me-2" aria-hidden="true"></i>Contact Support</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="mb-0 small text-center">&copy; 2026 AuctionsTable. Curating Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="js/script.js" defer></script>
+</body>
+</html>
